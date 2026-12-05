@@ -33,3 +33,9 @@ Pages come from Basketball-Reference and Sports-Reference, kept here for persona
 - league/trades_2025_2026.json — every completed league trade 2025–Dec 2026 (date, teams, players, picks)
 - scripts/recent_box.py — recent form (last 3 league weeks) from the daily box scores → data/recent.json. Use this, not Sleeper's weekly stats endpoint, which returns only each week's last game (found Dec 5, 2026)
 - scripts/calib.py — calibration check: `python3 scripts/calib.py history/lens_history.json`
+
+## Radar reassessment data (added Dec 5, 2026)
+- nba/daily-2023-24/, nba/daily-2024-25/ — every daily box-score page of those regular seasons (same format as the current season).
+- nba/advanced/adv_YYYY.html.gz — Basketball-Reference advanced stats 2009–2026 (true shooting, box plus-minus, usage, rates).
+- scripts/opening_test.py + scripts/opening_report.py — in-season minutes-jump / absent-teammate test on past seasons (unzip the two daily folders to d2024/ and d2025/ first; needs totals_2024/2025 from the draft-history archive).
+- scripts/adv_test.py — advanced stats vs next-season improvement for the radar pool (uses scripts/radar_test.py and nba/advanced/).
