@@ -11,9 +11,9 @@ comb = collections.defaultdict(list)
 for c in C:
     try: comb[norm(c["PLAYER_NAME"])].append((int(c["SEASON"]), float(c["HEIGHT_WO_SHOES"] or 'nan'), float(c["WINGSPAN"] or 'nan'), float(c["STANDING_REACH"] or 'nan')))
     except ValueError: pass
-ALIAS = {}
+R = [r for r in R if f"{r['name']}|{r['cls']}" in HT]  # players without a listed height (e.g. a newly added class not yet in college_heights.json) are skipped
 for r in R:
-    h = HT.get(f"{r['name']}|{r['cls']}"); r["ht"] = h["ht"]; r["pos"] = h["pos"]
+    h = HT[f"{r['name']}|{r['cls']}"]; r["ht"] = h["ht"]; r["pos"] = h["pos"]
     m = [x for x in comb.get(norm(r["name"]), []) if x[0] <= r["cls"] and not math.isnan(x[2])]
     if m:
         y, hw, ws, sr = max(m); r["cht"], r["ws"], r["sr"] = hw, ws, sr
