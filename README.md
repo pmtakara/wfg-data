@@ -22,3 +22,9 @@ for f in nba/season-totals/*.gz; do gunzip -c "$f" > data/hist/$(basename "$f" .
 cat history/draft-history.tar.gz.part-* | tar -xz      # only when rebuilding the history (summer)
 ```
 Pages come from Basketball-Reference and Sports-Reference, kept here for personal analysis only.
+
+## Size and length (added Dec 5, 2026)
+- history/college_heights.json — listed college height (inches) and position for every lens-history player (from the archived college pages).
+- history/combine_measurements.csv — official NBA draft combine measurements 2000–2025 (height without shoes, wingspan, standing reach, athletic tests), copied from github.com/BryanDfor3/nba-draft-combine-command-center. Add each new year after the May combine.
+- scripts/length.py — positional height and length tiebreaker test: `python3 scripts/length.py history/lens_history.json history/college_heights.json history/combine_measurements.csv`
+- scripts/calib.py — calibration check: `python3 scripts/calib.py history/lens_history.json`
