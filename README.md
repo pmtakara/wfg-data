@@ -27,4 +27,8 @@ Pages come from Basketball-Reference and Sports-Reference, kept here for persona
 - history/college_heights.json — listed college height (inches) and position for every lens-history player (from the archived college pages).
 - history/combine_measurements.csv — official NBA draft combine measurements 2000–2025 (height without shoes, wingspan, standing reach, athletic tests), copied from github.com/BryanDfor3/nba-draft-combine-command-center. Add each new year after the May combine.
 - scripts/length.py — positional height and length tiebreaker test: `python3 scripts/length.py history/lens_history.json history/college_heights.json history/combine_measurements.csv`
+- scripts/radar_test.py — breakout radar back-test on season totals (`python3 scripts/radar_test.py <folder with totals_YYYY.html>`; restore the draft-history archive first, its data/ has totals 2009–2026)
+- scripts/college_signals.py — improvement, free-throw %, offensive rebounds, assist-to-turnover as tiebreakers (`python3 scripts/college_signals.py history/lens_history.json data/index.json data/cbb` after restoring the archive)
+- scripts/slot_check.py — how early standings predict the rookie draft order (Sleeper)
+- league/trades_2025_2026.json — every completed league trade 2025–Dec 2026 (date, teams, players, picks)
 - scripts/calib.py — calibration check: `python3 scripts/calib.py history/lens_history.json`
