@@ -1,0 +1,28 @@
+{
+ "note": "College players drafted 2008-2022 (picks 1-60), final college season, shifted to the December date the talent model uses: minutes -1.82, production per 40 +2.60, age +0.32 (age on draft day). Shifts = model December averages minus these full-season averages for the same drafted pool. Built Dec 5, 2026 from history/draft-history (college pages) and history/lens_history.json.",
+ "tiers": {
+  "1-10": {
+   "n": 127,
+   "mpg": 29.4,
+   "fp40": 42.8,
+   "age": 19.85
+  },
+  "11-30": {
+   "n": 254,
+   "mpg": 28.8,
+   "fp40": 39.7,
+   "age": 20.69
+  },
+  "31-60": {
+   "n": 178,
+   "mpg": 29.4,
+   "fp40": 38.8,
+   "age": 21.3
+  }
+ },
+ "freshmen_top30": {
+  "per_class": 9.9,
+  "mpg": 27.2,
+  "fp40": 39.6
+ }
+}

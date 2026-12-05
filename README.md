@@ -40,3 +40,7 @@ Pages come from Basketball-Reference and Sports-Reference, kept here for persona
 - nba/advanced/adv_YYYY.html.gz — Basketball-Reference advanced stats 2009–2026 (true shooting, box plus-minus, usage, rates).
 - scripts/opening_test.py + scripts/opening_report.py — in-season minutes-jump / absent-teammate test on past seasons (unzip the two daily folders to d2024/ and d2025/ first; needs totals_2024/2025 from the draft-history archive).
 - scripts/adv_test.py — advanced stats vs next-season improvement for the radar pool (uses scripts/radar_test.py and nba/advanced/).
+
+## Class breakdown (added Dec 5, 2026)
+- scripts/class_breakdown.py — why the 2027 class scores where it does. Run after talent_weekly.py, no downloads: `python3 scripts/class_breakdown.py <workspace with data/> history/class_baseline.json` → data/class_breakdown.md (board tiers vs past draft tiers, what-if scores, top-30 freshmen).
+- history/class_baseline.json — past drafted college players (2008–2022) by pick tier: minutes, production per 40, draft-day age, shifted to the model's December date. Rebuild each summer with the new class.
