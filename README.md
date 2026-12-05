@@ -31,4 +31,5 @@ Pages come from Basketball-Reference and Sports-Reference, kept here for persona
 - scripts/college_signals.py — improvement, free-throw %, offensive rebounds, assist-to-turnover as tiebreakers (`python3 scripts/college_signals.py history/lens_history.json data/index.json data/cbb` after restoring the archive)
 - scripts/slot_check.py — how early standings predict the rookie draft order (Sleeper)
 - league/trades_2025_2026.json — every completed league trade 2025–Dec 2026 (date, teams, players, picks)
+- scripts/recent_box.py — recent form (last 3 league weeks) from the daily box scores → data/recent.json. Use this, not Sleeper's weekly stats endpoint, which returns only each week's last game (found Dec 5, 2026)
 - scripts/calib.py — calibration check: `python3 scripts/calib.py history/lens_history.json`
