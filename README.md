@@ -44,3 +44,7 @@ Pages come from Basketball-Reference and Sports-Reference, kept here for persona
 ## Class breakdown (added Dec 5, 2026)
 - scripts/class_breakdown.py — why the 2027 class scores where it does. Run after talent_weekly.py, no downloads: `python3 scripts/class_breakdown.py <workspace with data/> history/class_baseline.json` → data/class_breakdown.md (board tiers vs past draft tiers, what-if scores, top-30 freshmen).
 - history/class_baseline.json — past drafted college players (2008–2022) by pick tier: minutes, production per 40, draft-day age, shifted to the model's December date. Rebuild each summer with the new class.
+
+## G League (added Dec 6, 2026)
+- history/gleague/gleague_YYYY_totals.html.gz — Basketball-Reference G League season totals 2008-09 through 2026-27 (file year = season end; tables: regular season, Showcase Cup / Tip-Off Tournament from 2021-22, playoffs). G League player IDs = NBA IDs + "d". The current season's file is a snapshot (Dec 6, 2026). The official G League stats site and RealGM are blocked from the workspace; Basketball-Reference works.
+- scripts/gleague_test.py — does G League production predict NBA breakouts beyond what the radar sees? `python3 scripts/gleague_test.py <NBA totals folder> <G League folder> <advanced folder>` (NBA totals 2009–2026 from the draft-history archive; advanced from nba/advanced/). Result Dec 6, 2026: not adopted as a radar signal (see the Project's breakout-radar doc).
