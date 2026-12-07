@@ -1,7 +1,8 @@
-"""Star track: chance that a young NBA player (21 or under) becomes a star (top 30 in our league's points per game)
+"""Star track: chance that a young NBA player (22 or under; Basketball-Reference age as of Feb 1) becomes a star (top 30 in our league's points per game)
 or useful (top 100) within the next 4 seasons, from his current NBA season.
 Inputs: age (Basketball-Reference season age), draft slot (log; undrafted = 61), league points per 40, minutes per game,
-and box plus-minus. Fit on 2009-2022 seasons with 300+ minutes (players already at star level that season are left out).
+and box plus-minus. Fit on 2009-2022 seasons with 300+ minutes, ages 22 and under (widened from 21 on Dec 7 so players like Derik Queen,
+21 in December but 22 by Feb 1, are covered; same held-out quality: 28% star / 26% useful, box plus-minus adds 3-4 points) (players already at star level that season are left out).
 Held-out test (Dec 7, 2026; one season left out at a time): edge over guessing — stars 30% with box plus-minus vs 25%
 without; useful 28% vs 24%. Box plus-minus alone (18% / 16%) beats draft slot alone (9% / 8%).
 
@@ -10,9 +11,10 @@ Usage:
          needs seasons 2009..(last-1) totals + advanced and draft pages 2005..last
   score: python3 star_track.py score <params.json> <totals_CUR.html> <adv_CUR.html> <folder with draft_YYYY.html(.gz)>
          <Sleeper players.json> <Sleeper rosters.json> <out.md>
-         Scores every player 21 or under with 150+ minutes this season. Under 300 minutes = "low sample" (box plus-minus is noisy).
+         Scores every player 22 or under with 150+ minutes this season. Under 300 minutes = "low sample" (box plus-minus is noisy).
 """
 import os, re, sys, json, gzip, glob, math
+MAXAGE = 22
 W = dict(pts=1, ast=1, stl=2, blk=2, tov=-1, fg=0.25, fg3=0.5, orb=1.5, drb=1)
 def read(p):
     if os.path.exists(p): return open(p, encoding="utf-8", errors="ignore").read()
@@ -66,7 +68,7 @@ if sys.argv[1] == "fit":
     for y in S:
         if y + 4 > last: continue  # needs 4 later seasons
         for pid, v in S[y].items():
-            if v["age"] is None or v["age"] > 21 or v["mp"] < 300 or v["bpm"] is None: continue
+            if v["age"] is None or v["age"] > MAXAGE or v["mp"] < 300 or v["bpm"] is None: continue
             star = useful = 0
             for k in range(y + 1, y + 5):
                 w = S[k].get(pid)
@@ -100,7 +102,7 @@ else:
     out = []
     for pid, c in T.items():
         g, mp, age, bpm = num(c.get("games")) or 0, num(c.get("mp")) or 0, num(c.get("age")), num(A.get(pid, {}).get("bpm"))
-        if not g or age is None or age > 21 or mp < 150 or bpm is None: continue
+        if not g or age is None or age > MAXAGE or mp < 150 or bpm is None: continue
         v = dict(age=age, g=g, mp=mp, fp=sum((num(c.get(k)) or 0) * w for k, w in W.items()), bpm=bpm)
         name = re.sub(r"<.*?>", "", c.get("name_display", c.get("player", ""))).strip()
         x = feats(v, pk.get(pid, 61))
