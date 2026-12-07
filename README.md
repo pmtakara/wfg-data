@@ -48,3 +48,11 @@ Pages come from Basketball-Reference and Sports-Reference, kept here for persona
 ## G League (added Dec 6, 2026)
 - history/gleague/gleague_YYYY_totals.html.gz — Basketball-Reference G League season totals 2008-09 through 2026-27 (file year = season end; tables: regular season, Showcase Cup / Tip-Off Tournament from 2021-22, playoffs). G League player IDs = NBA IDs + "d". The current season's file is a snapshot (Dec 6, 2026). The official G League stats site and RealGM are blocked from the workspace; Basketball-Reference works.
 - scripts/gleague_test.py — does G League production predict NBA breakouts beyond what the radar sees? `python3 scripts/gleague_test.py <NBA totals folder> <G League folder> <advanced folder>` (NBA totals 2009–2026 from the draft-history archive; advanced from nba/advanced/). Result Dec 6, 2026: not adopted as a radar signal (see the Project's breakout-radar doc).
+
+## Star track (added Dec 7, 2026)
+- scripts/star_track.py — chance a young NBA player (21 or under) becomes a star (top 30 in our points per game) or useful (top 100) within 4 seasons, from age, draft slot, league points per 40, minutes and NBA box plus-minus.
+  - Fit (each July 31): `python3 scripts/star_track.py fit <folder with totals_YYYY, adv_YYYY, draft_YYYY pages> history/star_track_params.json` (restore the draft-history archive for totals 2009–2026, nba/advanced for adv, history/draft_pages for drafts 2005–2026; add the new draft page each summer).
+  - Score (Monday report): download `https://www.basketball-reference.com/leagues/NBA_2027_totals.html` and `.../NBA_2027_advanced.html` (4 s apart), then `python3 scripts/star_track.py score history/star_track_params.json totals_2027.html adv_2027.html history/draft_pages <players.json> <rosters.json> data/star_track.md` (draft pages may be .gz).
+- history/star_track_params.json — fitted settings (seasons 2009–2022, 560 player-seasons).
+- history/draft_pages/ — NBA draft pages 2005–2026.
+- league/star_track_YYYY-MM-DD.md/.json — saved reads.
